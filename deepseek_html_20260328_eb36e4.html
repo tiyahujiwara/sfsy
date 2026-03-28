@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>山峰石业 | 甘肃兰州石材装饰专家</title>
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 使用简洁的Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            color: #2c2e31;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* 头部样式 - 简洁干净 */
+        header {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #3b2a1f;
+        }
+        .logo span {
+            color: #b87c4f;
+            font-weight: 800;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4a4a4a;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #b87c4f;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #3b2a1f;
+        }
+        /* 各区块间距 */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c2e31;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #b87c4f;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+        .section-sub {
+            text-align: center;
+            max-width: 700px;
+            margin: -0.8rem auto 2.5rem auto;
+            color: #6b6b6b;
+        }
+        /* Hero 区域 - 石材质感 */
+        .hero {
+            background: linear-gradient(120deg, #f9f5f0 0%, #f0ebe4 100%);
+            padding: 60px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #2c2e31;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #5a5a5a;
+            margin-bottom: 2rem;
+        }
+        .btn-primary {
+            background: #b87c4f;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #9b623b;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #b87c4f;
+            color: #b87c4f;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 1rem;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #b87c4f;
+            color: white;
+        }
+        .hero-image {
+            flex: 1;
+            background: #e2d9cf;
+            border-radius: 28px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+        }
+        .hero-image i {
+            font-size: 6rem;
+            color: #9b6e48;
+        }
+        /* 服务/产品卡片 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: all 0.25s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            border-color: #e1cfbc;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #b87c4f;
+            margin-bottom: 1.2rem;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .service-card p {
+            color: #6c6c6c;
+            font-size: 0.95rem;
+        }
+        /* 工程案例区块 (简洁展示) */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        .case-item {
+            background: #faf7f3;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            text-align: center;
+            padding: 1.8rem 1rem;
+            border: 1px solid #f0e7de;
+        }
+        .case-icon {
+            font-size: 3rem;
+            color: #9b6e48;
+            margin-bottom: 1rem;
+        }
+        .case-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        /* 关于区域 简约双列 */
+        .about-grid {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .about-text p {
+            color: #5a5a5a;
+            margin-bottom: 1.2rem;
+        }
+        .about-image {
+            flex: 1;
+            background: #ece3da;
+            border-radius: 28px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .about-image i {
+            font-size: 5rem;
+            color: #9b6e48;
+        }
+        /* 联系区域 简明 */
+        .contact-grid {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            background: #fefaf5;
+            border-radius: 32px;
+            padding: 2.5rem;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .contact-detail i {
+            width: 36px;
+            color: #b87c4f;
+            font-size: 1.2rem;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2d9cf;
+            border-radius: 28px;
+            font-family: inherit;
+            background: white;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #b87c4f;
+        }
+        .btn-submit {
+            background: #3b2a1f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: #b87c4f;
+        }
+        /* 页脚 */
+        footer {
+            background: #2c2e31;
+            color: #ccc;
+            padding: 40px 0 20px;
+            margin-top: 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e9cfb0;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-right: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: #b87c4f;
+        }
+        .social-icons a {
+            color: #ccc;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover {
+            color: #b87c4f;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+            font-size: 0.8rem;
+        }
+        /* 移动端响应 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+                box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+                z-index: 99;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 0.8rem;
+                display: inline-block;
+            }
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: flex-start;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-grid {
+                padding: 1.5rem;
+            }
+        }
+        @media (min-width: 769px) {
+            .nav-links {
+                display: flex !important;
+            }
+        }
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">山峰<span>石业</span></div>
+            <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#services">服务项目</a></li>
+                <li><a href="#cases">工程案例</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- 主页 Hero 区块 -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>甘肃兰州山峰石业<br>匠心石材 · 装饰经典</h1>
+                <p>专注天然石材开采、加工与高端装饰工程，为住宅、商业空间提供整体石材解决方案。品质如石，坚固永恒。</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary">了解服务</a>
+                    <a href="#contact" class="btn-outline">获取报价</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-mountain"></i>
+                <p style="margin-top: 12px; color:#5e4b34;">天然原石 · 匠心工艺</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务 / 产品板块 石材相关 -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">我们的服务</h2>
+            <p class="section-sub">从矿山到落地，一站式石材装饰专家</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <h3>天然大理石/花岗岩</h3>
+                    <p>精选国内外优质荒料，提供大理石、花岗岩、奢石等全品类板材，纹理自然，硬度卓越。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>石材精加工 & 异形定制</h3>
+                    <p>水刀切割、线条雕刻、罗马柱、拼花等个性化定制，满足高端设计需求。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h3>工程安装 & 养护</h3>
+                    <p>专业施工团队，提供墙面地面铺贴、石材结晶、翻新养护一站式服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工程案例 网络风格补充 -->
+    <section id="cases">
+        <div class="container">
+            <h2 class="section-title">经典工程案例</h2>
+            <p class="section-sub">品质见证，遍布西北高端建筑</p>
+            <div class="cases-grid">
+                <div class="case-item">
+                    <div class="case-icon"><i class="fas fa-hotel"></i></div>
+                    <h4>兰州盛达酒店</h4>
+                    <p>全案大理石墙面与地面，奢华大气</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-icon"><i class="fas fa-building"></i></div>
+                    <h4>甘肃商会大厦</h4>
+                    <p>花岗岩幕墙，坚固耐久现代风格</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-icon"><i class="fas fa-home"></i></div>
+                    <h4>仁恒·高端别墅区</h4>
+                    <p>室内石材整体定制，彰显品味</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于公司 地域特色 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于山峰石业</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>甘肃兰州 · 专注石材装饰15年</h3>
+                    <p>山峰石业装饰有限公司扎根兰州，依托西北丰富的石材资源和成熟加工基地，为甘肃及周边地区提供高品质石材工程服务。我们集矿山合作、板材精加工、设计安装于一体，拥有现代化工厂和经验丰富的施工团队。</p>
+                    <p>秉承“石韵匠心，诚信为本”的理念，累计完成超500个工程项目，与知名地产、装修公司长期合作，深受客户信赖。</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-industry"></i>
+                    <p style="margin-top: 12px;">兰州生产基地 · 先进设备</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系板块 已更新为实际联系方式 -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-sub">免费获取样品及项目报价，专业顾问为您服务</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3><i class="fas fa-phone-alt"></i> 联系方式</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>兰州建材市场一部临街铺面</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <span>13919112207 &nbsp;|&nbsp; 13028795073</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>623810302@qq.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>周一至周六 8:30-18:00</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="#" method="post" id="simpleForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="联系电话" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="项目类型 / 需求简述">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="留言信息..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">提交咨询 <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">山峰石业装饰</div>
+            <div class="footer-links">
+                <a href="#home">首页</a>
+                <a href="#services">服务</a>
+                <a href="#cases">案例</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 甘肃兰州山峰石业装饰有限公司 | 专注石材 · 质造非凡 | 陇ICP备202500123号
+        </div>
+    </div>
+</footer>
+
+<!-- 移动端菜单简单交互 -->
+<script>
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        // 点击导航链接后关闭菜单（可选）
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+    // 简单表单提交提示（框架无需真实提交）
+    const form = document.querySelector('#simpleForm');
+    if(form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('感谢联系，山峰石业会尽快与您沟通石材方案！');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
